@@ -1,0 +1,34 @@
+# --- Python Environment ---
+.venv/
+venv/
+env/
+bin/
+lib/
+share/
+.idea/
+include/
+lib64/
+# Ignore compiled python files
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# --- ML Models & Data ---
+# Since you're downloading weights inside Docker,
+# you don't want them tracked in Git (they'll bloat your repo).
+model_weights/
+downloads/
+*.bin
+*.pt
+*.pth
+*.h5
+
+# --- Docker & OS ---
+.dockerignore
+.DS_Store
+Thumbs.db
+
+# --- Secrets & Config ---
+.env
+*.cfg
+/lib64/
