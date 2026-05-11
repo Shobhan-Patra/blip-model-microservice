@@ -27,7 +27,7 @@ steps:
 images:
   - 'asia-south1-docker.pkg.dev/$PROJECT_ID/ml-repo/fastapi-app:$SHORT_SHA'
 
-timeout: 900s
+timeout: 1500s
 
 options:
   logging: CLOUD_LOGGING_ONLY
