@@ -1,0 +1,33 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'asia-south1-docker.pkg.dev/$PROJECT_ID/ml-repo/fastapi-app:$SHORT_SHA', '.']
+
+  # Push the image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/$PROJECT_ID/ml-repo/fastapi-app:$SHORT_SHA']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'ml-fastapi-service'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/ml-repo/fastapi-app:$SHORT_SHA'
+      - '--region'
+      - 'asia-south1'
+      - '--memory'
+      - '2Gi'
+      - '--concurrency'
+      - '2'
+      - '--allow-unauthenticated'
+
+images:
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/ml-repo/fastapi-app:$SHORT_SHA'
+
+timeout: 300s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
